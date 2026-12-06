@@ -57,7 +57,17 @@ select
   cast(round(n.distance) as integer) as distance_m,
   c.name as station, c.name_romaji as station_romaji,
   c.companies as station_companies, c.lines as station_lines,
-  h.access, h.lat, h.lng, h.url
+  h.access, h.lat, h.lng, h.url,
+  -- For datasette-geojson-map, which draws each row's geometry, as a pin
+  -- in its marker-color: green for the nearest band to red for 1600+.
+  json_object('type', 'Point', 'coordinates', json_array(h.lng, h.lat)) as geometry,
+  case
+    when n.distance is null then '#d7191c'
+    when n.distance < 400 then '#1a9641'
+    when n.distance < 800 then '#77c043'
+    when n.distance < 1200 then '#f2c12e'
+    else '#f07c22'
+  end as [marker-color]
 from shops h
 left join nearest n on n.shop_id = h.shop_id and n.rank = 1
 left join cells c on c.station_id = n.station_id;
