@@ -31,7 +31,8 @@ together. Each shop in Japan gets the station nearest to it, as the crow
 flies, and a `band`: `0-400`, `400-800`, `800-1200`, `1200-1600` (metres) or
 `1600+` (no station within 1,600 m, so no station either). Facet by band and
 brand, say, and the map shows them: [Hard Offs within 400 m of a station](https://lite.datasette.io/?install=datasette-cluster-map&sql=https://github.com/mwalker/japan-railway-stations/blob/main/datasette/hardoff-near-stations.sql&json=https://github.com/mwalker/japan-railway-stations/blob/main/stations.json&json=https://github.com/mwalker/hardoff-shops/blob/main/hardoff-shops.json#/data/hardoff_near_stations?band=0-400&brand=hard_off&_facet=prefecture).
-To keep to one company's stations, filter `station_companies` with
+The shop's own directions (`access`) are alongside: they usually name the
+same station, or a bigger one a little further off. To keep to one company's stations, filter `station_companies` with
 "contains" (`station_companies__contains=東武鉄道`).
 
 `hardoff_near_stations` is a view, from [datasette/hardoff-near-stations.sql](datasette/hardoff-near-stations.sql),

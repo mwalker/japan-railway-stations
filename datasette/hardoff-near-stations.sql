@@ -12,6 +12,11 @@
 -- (It does so only if cells is materialized: inlined, the cell is an
 -- expression on stations, and SQLite scans every station for each shop.)
 -- Distances are on a flat projection, close enough over 2 km.
+--
+-- access is the shop's own directions, which usually name the station the
+-- shop considers nearest: within 400 m, 121 of 130 shops name the one
+-- found here. The rest mostly name a bigger station a little further
+-- off (JR松山駅 for a shop nearer the 宮田町 tram stop).
 create view if not exists hardoff_near_stations as
 with offsets(dy, dx) as (
   values (-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 0), (0, 1), (1, -1), (1, 0), (1, 1)
@@ -52,7 +57,7 @@ select
   cast(round(n.distance) as integer) as distance_m,
   c.name as station, c.name_romaji as station_romaji,
   c.companies as station_companies, c.lines as station_lines,
-  h.lat, h.lng, h.url
+  h.access, h.lat, h.lng, h.url
 from shops h
 left join nearest n on n.shop_id = h.shop_id and n.rank = 1
 left join cells c on c.station_id = n.station_id;
