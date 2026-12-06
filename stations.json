@@ -177226,7 +177226,7 @@
   {
     "station_id": "009015",
     "name": "福岡空港",
-    "name_kana": "ふくおかくうこう",
+    "name_kana": "ふくをかくうかう",
     "name_romaji": "Fukuokakūkō",
     "name_ascii": "Fukuokakuko",
     "lat": 33.597375,
@@ -177314,7 +177314,7 @@
   {
     "station_id": "009019",
     "name": "中洲川端",
-    "name_kana": "なかすかはばた",
+    "name_kana": "なかすかわばた",
     "name_romaji": "Nakasu-Kawabata",
     "name_ascii": "Nakasu-Kawabata",
     "lat": 33.59461,
@@ -177337,7 +177337,7 @@
   {
     "station_id": "009021",
     "name": "祇園",
-    "name_kana": "ぎおん",
+    "name_kana": "ぎをん",
     "name_romaji": "Gion",
     "name_ascii": "Gion",
     "lat": 33.59407,
