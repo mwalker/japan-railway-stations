@@ -25,15 +25,23 @@ the map follows.
 
 ### HARD OFF shops near stations
 
-[Every HARD OFF group shop with its nearest station](https://lite.datasette.io/?install=datasette-cluster-map&sql=https://github.com/mwalker/japan-railway-stations/blob/main/datasette/hardoff-near-stations.sql&json=https://github.com/mwalker/japan-railway-stations/blob/main/stations.json&json=https://github.com/mwalker/hardoff-shops/blob/main/hardoff-shops.json#/data/hardoff_near_stations?_facet=band&_facet=brand&_facet=prefecture),
+[Every HARD OFF group shop with its nearest station](https://lite.datasette.io/?install=datasette-geojson-map&sql=https://github.com/mwalker/japan-railway-stations/blob/main/datasette/hardoff-near-stations.sql&json=https://github.com/mwalker/japan-railway-stations/blob/main/stations.json&json=https://github.com/mwalker/hardoff-shops/blob/main/hardoff-shops.json#/data/hardoff_near_stations?_size=max&_facet=band&_facet=brand&_facet=prefecture),
 loading this repo's stations and [hardoff-shops](https://github.com/mwalker/hardoff-shops)
 together. Each shop in Japan gets the station nearest to it, as the crow
 flies, and a `band`: `0-400`, `400-800`, `800-1200`, `1200-1600` (metres) or
 `1600+` (no station within 1,600 m, so no station either). Facet by band and
-brand, say, and the map shows them: [Hard Offs within 400 m of a station](https://lite.datasette.io/?install=datasette-cluster-map&sql=https://github.com/mwalker/japan-railway-stations/blob/main/datasette/hardoff-near-stations.sql&json=https://github.com/mwalker/japan-railway-stations/blob/main/stations.json&json=https://github.com/mwalker/hardoff-shops/blob/main/hardoff-shops.json#/data/hardoff_near_stations?band=0-400&brand=hard_off&_facet=prefecture).
+brand, say, and the map shows them, each pin coloured by band: green (0-400),
+light green (400-800), yellow (800-1200), orange (1200-1600), red (1600+).
+For example, [Hard Offs within 400 m of a station](https://lite.datasette.io/?install=datasette-geojson-map&sql=https://github.com/mwalker/japan-railway-stations/blob/main/datasette/hardoff-near-stations.sql&json=https://github.com/mwalker/japan-railway-stations/blob/main/stations.json&json=https://github.com/mwalker/hardoff-shops/blob/main/hardoff-shops.json#/data/hardoff_near_stations?band=0-400&brand=hard_off&_size=max&_facet=prefecture).
 The shop's own directions (`access`) are alongside: they usually name the
 same station, or a bigger one a little further off. To keep to one company's stations, filter `station_companies` with
 "contains" (`station_companies__contains=東武鉄道`).
+
+The map is [datasette-geojson-map](https://github.com/eyeseast/datasette-geojson-map),
+which colours each pin by the view's `marker-color` column, unlike
+datasette-cluster-map. It maps only the page of rows shown, so keep
+`_size=max` in the URL: that's up to 1,000 rows, so all of them once you
+filter by band, brand or prefecture, but not quite all 1,121 shops.
 
 `hardoff_near_stations` is a view, from [datasette/hardoff-near-stations.sql](datasette/hardoff-near-stations.sql),
 which Datasette Lite creates (`?sql=`) before loading the two JSON files, so
