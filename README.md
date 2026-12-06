@@ -23,6 +23,23 @@ which load the latest `stations.json` into your browser. Filter or facet the
 table (by company, or by operator type to see just the Shinkansen, say) and
 the map follows.
 
+### HARD OFF shops near stations
+
+[Every HARD OFF group shop with its nearest station](https://lite.datasette.io/?install=datasette-cluster-map&sql=https://github.com/mwalker/japan-railway-stations/blob/main/datasette/hardoff-near-stations.sql&json=https://github.com/mwalker/japan-railway-stations/blob/main/stations.json&json=https://github.com/mwalker/hardoff-shops/blob/main/hardoff-shops.json#/data/hardoff_near_stations?_facet=band&_facet=brand&_facet=prefecture),
+loading this repo's stations and [hardoff-shops](https://github.com/mwalker/hardoff-shops)
+together. Each shop in Japan gets the station nearest to it, as the crow
+flies, and a `band`: `0-400`, `400-800`, `800-1200`, `1200-1600` (metres) or
+`1600+` (no station within 1,600 m, so no station either). Facet by band and
+brand, say, and the map shows them: [Hard Offs within 400 m of a station](https://lite.datasette.io/?install=datasette-cluster-map&sql=https://github.com/mwalker/japan-railway-stations/blob/main/datasette/hardoff-near-stations.sql&json=https://github.com/mwalker/japan-railway-stations/blob/main/stations.json&json=https://github.com/mwalker/hardoff-shops/blob/main/hardoff-shops.json#/data/hardoff_near_stations?band=0-400&brand=hard_off&_facet=prefecture).
+To keep to one company's stations, filter `station_companies` with
+"contains" (`station_companies__contains=東武鉄道`).
+
+`hardoff_near_stations` is a view, from [datasette/hardoff-near-stations.sql](datasette/hardoff-near-stations.sql),
+which Datasette Lite creates (`?sql=`) before loading the two JSON files, so
+it's worked out afresh in your browser from the latest of each. It takes
+about 30 ms there. (Datasette's array facets, `_facet_array`, return nothing
+on it, so facet by `station` rather than by `station_companies`.)
+
 ## Data
 
 `stations.json` is a list of stations sorted by `station_id`:
