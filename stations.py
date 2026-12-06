@@ -214,14 +214,18 @@ def query_wikidata() -> list[dict] | None:
 
 
 def wikidata_items(rows: list[dict]) -> dict[str, dict]:
-    """By QID: ja, en, kana (first of each), coordinates, closed."""
+    """By QID: ja and en labels, kana readings (a set: see kana()),
+    coordinates, closed."""
     items: dict[str, dict] = {}
     for row in rows:
         qid = row["item"]["value"].rsplit("/", 1)[-1]
-        item = items.setdefault(qid, {"coords": set(), "closed": False})
-        for key in ("ja", "en", "kana"):
+        item = items.setdefault(
+            qid, {"coords": set(), "kana": set(), "closed": False})
+        for key in ("ja", "en"):
             if key in row:
                 item.setdefault(key, row[key]["value"])
+        if "kana" in row:
+            item["kana"].add(row["kana"]["value"])
         m = re.search(r"Point\(\s*([-\d.]+)\s+([-\d.]+)\s*\)",
                       row["coord"]["value"], re.I)
         if m:
@@ -273,11 +277,20 @@ def ascii_romaji(text: str) -> str:
         "NFKC", "".join(c for c in text if not unicodedata.combining(c)))
 
 
+def historical_kana(k: str) -> int:
+    """Signs of the historical spelling: ゐ, ゑ, を, and は-row kana
+    after the first (ふくをかくうかう for ふくおかくうこう)."""
+    return sum(c in "ゐゑを" for c in k) + sum(c in "はひふへほ" for c in k[1:])
+
+
 def kana(item: dict) -> str | None:
-    """Reading in kana, less the えき of 駅 or the reading of 停留場."""
-    k, ja = item.get("kana"), item.get("ja", "")
-    if not k:
+    """Reading in kana, less the えき of 駅 or the reading of 停留場. A few
+    items have the historical spelling as well as the modern one: take
+    the more modern, so the choice doesn't depend on the query's order."""
+    readings, ja = item.get("kana"), item.get("ja", "")
+    if not readings:
         return None
+    k = min(readings, key=lambda k: (historical_kana(k), k))
     if ja.endswith("駅"):
         k = re.sub(r"(えき|エキ)$", "", k)
     elif ja.endswith("停留場"):
