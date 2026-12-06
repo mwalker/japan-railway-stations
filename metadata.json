@@ -1,0 +1,18 @@
+{
+  "title": "Railway stations in Japan",
+  "description_html": "Every railway station in Japan, from MLIT's <a href=\"https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html\">国土数値情報（鉄道データ）</a> N02-25 (as of 31 December 2025), with romaji and kana from <a href=\"https://www.wikidata.org/\">Wikidata</a>.",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/deed.ja",
+  "source": "「国土数値情報（鉄道データ）」（国土交通省）N02-25 を加工して作成; Wikidata (CC0)",
+  "source_url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2025.html",
+  "databases": {
+    "data": {
+      "tables": {
+        "stations": {
+          "sort": "station_id",
+          "label_column": "name"
+        }
+      }
+    }
+  }
+}
